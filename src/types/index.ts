@@ -9,6 +9,10 @@ export type CornerGeometry = 'sharp' | 'chamfer' | 'smooth';
 
 export type FontSizeScale = 'normal' | 'large' | 'xlarge';
 
+export type MascotMode = 'roaming' | 'docked' | 'off';
+
+export type MascotRoamArea = 'all' | 'edges';
+
 export type CountryCode = 'US' | 'GB' | 'CA' | 'AU' | 'NG' | 'DE' | 'IN' | 'KE' | 'ZA' | 'PH' | 'SG' | 'GLOBAL';
 
 export type SupportedLanguage = 'en' | 'hi' | 'es' | 'de' | 'fr' | 'ja' | 'zh';

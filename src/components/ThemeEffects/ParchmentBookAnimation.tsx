@@ -259,6 +259,7 @@ export const ParchmentBookAnimation: React.FC = () => {
       </div>
 
       <div 
+        data-owl-keepout="true"
         onClick={handleFlipPage}
         className="w-full h-44 cursor-pointer relative flex items-center justify-center group"
         title="Click to flip pages of the Legal Tome"

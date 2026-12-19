@@ -16,6 +16,8 @@ html {
   height: 100%;
   overflow-x: hidden;
   max-width: 100vw;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html.scale-normal {
@@ -61,6 +63,8 @@ body {
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
   max-width: 100vw;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 /* 1. Chambers Onyx (Default Midnight Justice) */
@@ -325,4 +329,64 @@ body {
   border-color: #10B981;
   background-color: rgba(16, 185, 129, 0.08);
   box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
+}
+
+/* ----------------------------------------------------
+   JUDGE HOOT AUTONOMOUS MASCOT OVERLAY
+---------------------------------------------------- */
+#suechef-owl-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.22s ease;
+  opacity: 1;
+}
+
+#suechef-owl-layer.owl-dodged {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#suechef-owl-actor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 112px;
+  height: 112px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+#suechef-owl-actor:active {
+  cursor: grabbing;
+}
+
+#suechef-owl-bubble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 46;
+  padding: 7px 11px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  font-weight: 600;
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1.5px solid var(--accent-gold);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  max-width: 228px;
+}
+
+#suechef-owl-bubble.visible {
+  opacity: 1;
 }

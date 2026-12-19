@@ -6,6 +6,8 @@ import {
   CountryCode,
   SupportedLanguage,
   FontSizeScale,
+  MascotMode,
+  MascotRoamArea,
   CaseFile, 
   EvidenceItem, 
   PleadingParagraph,
@@ -35,6 +37,10 @@ interface SueChefContextType {
   format: (key: string, params: Record<string, string | number>, fallback?: string) => string;
   fontSizeScale: FontSizeScale;
   setFontSizeScale: (scale: FontSizeScale) => void;
+  mascotMode: MascotMode;
+  setMascotMode: (mode: MascotMode) => void;
+  mascotRoamArea: MascotRoamArea;
+  setMascotRoamArea: (area: MascotRoamArea) => void;
   activeWorkstation: WorkstationId;
   setActiveWorkstation: (id: WorkstationId) => void;
   activeCase: CaseFile;
@@ -124,6 +130,34 @@ export const SueChefProvider: React.FC<{ children: ReactNode }> = ({ children })
   const [fontSizeScale, setFontSizeScaleState] = useState<FontSizeScale>(() => {
     return (localStorage.getItem('suechef_font_scale') as FontSizeScale) || 'normal';
   });
+
+  const [mascotMode, setMascotModeState] = useState<MascotMode>(() => {
+    try {
+      const saved = localStorage.getItem('suechef_mascot_mode');
+      if (saved === 'roaming' || saved === 'docked' || saved === 'off') return saved;
+    } catch (_) {}
+    return 'roaming';
+  });
+
+  const [mascotRoamArea, setMascotRoamAreaState] = useState<MascotRoamArea>(() => {
+    try {
+      const saved = localStorage.getItem('suechef_mascot_roam_area');
+      if (saved === 'all' || saved === 'edges') return saved;
+    } catch (_) {}
+    return 'all';
+  });
+
+  const setMascotMode = (mode: MascotMode) => {
+    sound.playClick();
+    setMascotModeState(mode);
+    try { localStorage.setItem('suechef_mascot_mode', mode); } catch (_) {}
+  };
+
+  const setMascotRoamArea = (area: MascotRoamArea) => {
+    sound.playClick();
+    setMascotRoamAreaState(area);
+    try { localStorage.setItem('suechef_mascot_roam_area', area); } catch (_) {}
+  };
 
   const [activeWorkstation, setActiveWorkstationState] = useState<WorkstationId>('home');
   const [activeCase, setActiveCase] = useState<CaseFile>(() => {
@@ -489,6 +523,9 @@ export const SueChefProvider: React.FC<{ children: ReactNode }> = ({ children })
       evidenceList: [...prev.evidenceList, newItem]
     }));
     sound.playDocketStamp();
+    window.dispatchEvent(new CustomEvent('suechef:owl-event', {
+      detail: { type: 'evidence_added', exhibitTag: newExTag }
+    }));
   };
 
   const updateParagraph = (id: string, newContent: string) => {
@@ -511,6 +548,9 @@ export const SueChefProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   const exportCaseBundle = (): string => {
     sound.playDocketStamp();
+    window.dispatchEvent(new CustomEvent('suechef:owl-event', {
+      detail: { type: 'case_exported' }
+    }));
     return CryptoDbService.exportBundle(activeCase);
   };
 
@@ -549,6 +589,10 @@ export const SueChefProvider: React.FC<{ children: ReactNode }> = ({ children })
         setCountry,
         fontSizeScale,
         setFontSizeScale,
+        mascotMode,
+        setMascotMode,
+        mascotRoamArea,
+        setMascotRoamArea,
         activeWorkstation,
         setActiveWorkstation,
         activeCase,

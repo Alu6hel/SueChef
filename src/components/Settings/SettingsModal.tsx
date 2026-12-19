@@ -47,6 +47,10 @@ export const SettingsModal: React.FC = () => {
     setTheme,
     cornerGeometry,
     setCornerGeometry,
+    mascotMode,
+    setMascotMode,
+    mascotRoamArea,
+    setMascotRoamArea,
     soundEnabled,
     toggleSound,
     isMuted,
@@ -388,6 +392,106 @@ export const SettingsModal: React.FC = () => {
                   ))}
                 </div>
               </div>
+            </div>
+
+            {/* Judge Hoot Autonomous Companion Controls */}
+            <div className="bg-[var(--bg-secondary)] border border-[var(--border-color)] p-3.5 custom-geometry space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-xs font-bold font-serif text-[var(--text-main)]">
+                    Judge Hoot Companion
+                  </div>
+                  <div className="text-[10px] text-[var(--text-muted)] mt-0.5">
+                    Autonomous judicial chef owl assistant (tap for case tips, drag to perch)
+                  </div>
+                </div>
+                <span
+                  className={`text-[10px] font-mono font-bold px-2 py-0.5 custom-geometry shrink-0 border ${
+                    mascotMode === 'roaming'
+                      ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
+                      : mascotMode === 'docked'
+                      ? 'bg-[var(--badge-bg)] text-[var(--accent-gold)] border-[var(--accent-gold)]/40'
+                      : 'bg-slate-500/15 text-[var(--text-muted)] border-[var(--border-color)]'
+                  }`}
+                >
+                  {mascotMode === 'roaming' ? 'ROAMING' : mascotMode === 'docked' ? 'HEADER DOCK' : 'OFF'}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-1.5">
+                <button
+                  id="btn-owl-mode-roaming"
+                  type="button"
+                  onClick={() => setMascotMode('roaming')}
+                  className={`px-2 py-2 text-[11px] font-bold border custom-geometry transition-all ${
+                    mascotMode === 'roaming'
+                      ? 'bg-[var(--accent-gold)] text-slate-950 border-[var(--accent-gold)] shadow-sm'
+                      : 'bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-color)] hover:text-[var(--text-main)]'
+                  }`}
+                >
+                  🦉 Free Roam
+                </button>
+                <button
+                  id="btn-owl-mode-docked"
+                  type="button"
+                  onClick={() => setMascotMode('docked')}
+                  className={`px-2 py-2 text-[11px] font-bold border custom-geometry transition-all ${
+                    mascotMode === 'docked'
+                      ? 'bg-[var(--accent-gold)] text-slate-950 border-[var(--accent-gold)] shadow-sm'
+                      : 'bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-color)] hover:text-[var(--text-main)]'
+                  }`}
+                >
+                  📌 Header
+                </button>
+                <button
+                  id="btn-owl-mode-off"
+                  type="button"
+                  onClick={() => setMascotMode('off')}
+                  className={`px-2 py-2 text-[11px] font-bold border custom-geometry transition-all ${
+                    mascotMode === 'off'
+                      ? 'bg-[var(--accent-gold)] text-slate-950 border-[var(--accent-gold)] shadow-sm'
+                      : 'bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-color)] hover:text-[var(--text-main)]'
+                  }`}
+                >
+                  Off
+                </button>
+              </div>
+
+              {mascotMode === 'roaming' && (
+                <div className="pt-2 border-t border-[var(--border-color)]/60 space-y-2">
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      id="btn-owl-area-all"
+                      type="button"
+                      onClick={() => setMascotRoamArea('all')}
+                      className={`px-2.5 py-1.5 text-[11px] font-mono font-bold border custom-geometry transition-all ${
+                        mascotRoamArea === 'all'
+                          ? 'bg-[var(--badge-bg)] text-[var(--accent-gold)] border-[var(--accent-gold)]'
+                          : 'bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-color)] hover:text-[var(--text-main)]'
+                      }`}
+                    >
+                      Edges &amp; Page
+                    </button>
+                    <button
+                      id="btn-owl-area-edges"
+                      type="button"
+                      onClick={() => setMascotRoamArea('edges')}
+                      className={`px-2.5 py-1.5 text-[11px] font-mono font-bold border custom-geometry transition-all ${
+                        mascotRoamArea === 'edges'
+                          ? 'bg-[var(--badge-bg)] text-[var(--accent-gold)] border-[var(--accent-gold)]'
+                          : 'bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-color)] hover:text-[var(--text-main)]'
+                      }`}
+                    >
+                      Edges Only
+                    </button>
+                  </div>
+                  <p className="text-[10px] text-[var(--text-muted)] font-mono">
+                    {mascotRoamArea === 'all'
+                      ? 'Patrols screen rims and flutters across the workspace (auto-dodges modals & Scales).'
+                      : 'Stays neatly along the outer screen rims without landing over page content.'}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 

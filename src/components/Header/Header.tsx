@@ -4,6 +4,7 @@ import { WorkstationId } from '../../types';
 import { getCountryInfo } from '../../services/countries';
 import { sound } from '../../services/soundEngine';
 import { AluLogo } from '../Branding/AluLogo';
+import { SueChefOwlHeaderAvatar } from '../Mascot/SueChefOwlHeaderAvatar';
 import { formatDisplayCaption } from '../../services/caseUtils';
 import { 
   Home,
@@ -76,7 +77,7 @@ export const Header: React.FC = () => {
     <header className="border-b-2 border-[var(--border-color)] bg-[var(--bg-secondary)] sticky top-0 z-40 transition-colors shadow-md">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-4 py-2 sm:py-2.5 space-y-2">
         {/* Top Tier: Alu Brand, Case Switcher, Quick Search, Tour & Settings */}
-        <div className="flex items-center justify-between gap-1.5 sm:gap-3">
+        <div className="flex items-center justify-between gap-1 sm:gap-3">
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {activeWorkstation !== 'home' && (
               <button
@@ -111,7 +112,7 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Center: Active Dispute Switcher & Edit Parties */}
-          <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1 max-w-[280px] xs:max-w-[340px] sm:max-w-md mx-1 sm:mx-2">
+          <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1 max-w-[280px] xs:max-w-[340px] sm:max-w-md mx-0 sm:mx-2">
             <button
               onClick={() => {
                 sound.playClick();
@@ -148,7 +149,7 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Right Tools: Tour, Search, Language & Settings */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             {/* Quick Search Shortcut */}
             <button
               onClick={() => {
@@ -171,7 +172,7 @@ export const Header: React.FC = () => {
                 sound.playClick();
                 setIsTourOpen(true);
               }}
-              className="btn-geom flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs md:text-sm bg-[var(--accent-gold)] text-slate-950 hover:opacity-90 transition-all font-bold shadow-sm shrink-0"
+              className="btn-geom flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 text-xs md:text-sm bg-[var(--accent-gold)] text-slate-950 hover:opacity-90 transition-all font-bold shadow-sm shrink-0"
               title="Start Interactive Guided Tour"
             >
               <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-950 fill-slate-950" />
@@ -185,7 +186,7 @@ export const Header: React.FC = () => {
                 setIsPricingModalOpen(true);
               }}
               id="btn-header-pricing"
-              className="btn-geom flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs md:text-sm bg-[var(--bg-card)] border border-[var(--accent-gold)] text-[var(--accent-gold)] hover:bg-[var(--bg-hover)] transition-all font-bold shadow-sm shrink-0"
+              className="btn-geom flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 text-xs md:text-sm bg-[var(--bg-card)] border border-[var(--accent-gold)] text-[var(--accent-gold)] hover:bg-[var(--bg-hover)] transition-all font-bold shadow-sm shrink-0"
               title="Commercial Litigation Tiers & Licensing"
             >
               <Crown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--accent-gold)]" />
@@ -236,13 +237,16 @@ export const Header: React.FC = () => {
               )}
             </div>
 
+            {/* Docked Judge Hoot Header Companion (only renders in 'docked' mode) */}
+            <SueChefOwlHeaderAvatar />
+
             {/* Settings Button */}
             <button
               onClick={() => {
                 sound.playClick();
                 setIsSettingsOpen(true);
               }}
-              className="btn-geom flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs md:text-sm bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-main)] hover:bg-[var(--bg-hover)] hover:border-[var(--accent-gold)] transition-all shrink-0"
+              className="btn-geom flex items-center gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 text-xs md:text-sm bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-main)] hover:bg-[var(--bg-hover)] hover:border-[var(--accent-gold)] transition-all shrink-0"
               title="Application Settings & Country Laws"
             >
               <Settings className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--accent-gold)]" />

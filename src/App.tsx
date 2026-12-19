@@ -31,6 +31,7 @@ import { UplDisclaimerModal } from './components/common/UplDisclaimerModal';
 import { PricingTiersModal } from './components/common/PricingTiersModal';
 import { AttorneyReferralModal } from './components/LegalServices/AttorneyReferralModal';
 import { CaseMetadataSummaryCard } from './components/common/CaseMetadataSummaryCard';
+import { SueChefOwlMascot } from './components/Mascot/SueChefOwlMascot';
 import { 
   ShieldCheck, 
   Scale, 
@@ -132,6 +133,16 @@ const WorkstationRouter: React.FC = () => {
   ]);
 
   const countryInfo = getCountryInfo(country);
+  const isAnyModalOpen =
+    isCaseManagerOpen ||
+    isPartiesModalOpen ||
+    isQuickSearchOpen ||
+    isTourOpen ||
+    isSettingsOpen ||
+    isOnboardingOpen ||
+    isUplModalOpen ||
+    isPricingModalOpen ||
+    isReferralModalOpen;
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-main)] transition-colors relative">
@@ -251,6 +262,9 @@ const WorkstationRouter: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      {/* Autonomous Judicial Chef Owl Companion ("Judge Hoot") */}
+      <SueChefOwlMascot isAnyModalOpen={isAnyModalOpen} />
 
       {/* Audiomack-Inspired Bottom Navigation Bar */}
       <BottomNavBar />

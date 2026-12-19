@@ -70,6 +70,7 @@ export const BottomNavBar: React.FC = () => {
       {/* Drawer Overlay for All Litigation Stations */}
       {isDrawerOpen && (
         <div 
+          data-owl-modal-overlay="true"
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200 flex flex-col justify-end sm:justify-center sm:items-center p-0 sm:p-4"
           onClick={() => setIsDrawerOpen(false)}
         >
@@ -204,7 +205,7 @@ export const BottomNavBar: React.FC = () => {
       )}
 
       {/* Audiomack-Inspired Bottom Navigation Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#0c0e14]/95 dark:bg-[#0c0e14]/95 backdrop-blur-xl border-t border-amber-500/25 shadow-2xl transition-all">
+      <div data-suechef-bottom-nav="true" className="fixed bottom-0 left-0 right-0 z-40 bg-[#0c0e14]/95 dark:bg-[#0c0e14]/95 backdrop-blur-xl border-t border-amber-500/25 shadow-2xl transition-all">
         <div className="max-w-xl mx-auto px-2 py-1.5 flex items-center justify-around">
           {navItems.map(item => {
             const Icon = item.icon;

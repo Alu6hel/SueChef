@@ -525,7 +525,16 @@ export const ChambersScalesAnimation: React.FC = () => {
   const addPlaintiffWeight = (e: React.MouseEvent) => {
     e.stopPropagation();
     sound.playDocketStamp();
-    setPlaintiffSimOffset(prev => Math.min(prev + 1, 10));
+    const prevPct = plaintiffPercent;
+    const nextSimOffset = Math.min(plaintiffSimOffset + 1, 10);
+    const nextPlaintiffWeight = Math.max(1, basePlaintiffWeight + nextSimOffset);
+    const nextPct = Math.round((nextPlaintiffWeight / (nextPlaintiffWeight + defendantWeight)) * 100);
+    setPlaintiffSimOffset(nextSimOffset);
+    if (prevPct <= 50 && nextPct > 50) {
+      window.dispatchEvent(new CustomEvent('suechef:owl-event', {
+        detail: { type: 'preponderance_met', percent: nextPct }
+      }));
+    }
   };
 
   const removePlaintiffWeight = (e: React.MouseEvent) => {
@@ -650,6 +659,7 @@ export const ChambersScalesAnimation: React.FC = () => {
         <div className="w-full relative flex flex-col items-center justify-center">
           {/* Canvas Area with Responsive Height */}
           <div 
+            data-owl-keepout="true"
             className="w-full h-48 sm:h-52 md:h-56 relative flex items-center justify-center cursor-pointer"
             onClick={() => openDrawer('plaintiff')}
             title={t('scaleEvidenceDetails', 'Evidence Details')}
