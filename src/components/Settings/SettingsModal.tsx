@@ -45,6 +45,7 @@ export const SettingsModal: React.FC = () => {
     setFontSizeScale,
     theme,
     setTheme,
+    isHolidayWindow,
     cornerGeometry,
     setCornerGeometry,
     mascotMode,
@@ -94,6 +95,14 @@ export const SettingsModal: React.FC = () => {
     { id: 'emerald-chancery', name: 'Emerald Chancery', desc: 'British Chancery Racing Green', color: '#10B981' },
     { id: 'cyber-tribunal', name: 'Cyber Tribunal', desc: 'Tactical Matrix Terminal Dark', color: '#34D399' },
   ];
+  if (isHolidayWindow) {
+    themes.push({
+      id: 'winter-pine',
+      name: '🎄 Winter Pine & Gold',
+      desc: 'Festive Evergreen & Gentle Snowfall',
+      color: '#F0C973',
+    });
+  }
 
   const handleCountrySelect = (c: CountryCode) => {
     sound.playClick();
@@ -291,9 +300,19 @@ export const SettingsModal: React.FC = () => {
 
           {/* Section 3: Visual Theme Palette */}
           <div className="space-y-3 pt-2 border-t border-[var(--border-color)]">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[var(--accent-gold)]">
-              <Palette className="w-4 h-4" />
-              <span>3. Chambers Theme Palette</span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[var(--accent-gold)]">
+                <Palette className="w-4 h-4" />
+                <span>3. Chambers Theme Palette</span>
+              </div>
+              {isHolidayWindow && (
+                <span
+                  id="badge-holiday-season"
+                  className="px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-rose-500/15 text-[var(--accent-gold)] border border-[var(--accent-gold)]/40"
+                >
+                  🎄 Holiday
+                </span>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

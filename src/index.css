@@ -11,7 +11,7 @@
 ---------------------------------------------------- */
 html {
   font-size: 15px;
-  background-color: #0B0D13 !important;
+  background-color: var(--bg-primary, #0B0D13) !important;
   min-height: 100%;
   height: 100%;
   overflow-x: hidden;
@@ -54,7 +54,7 @@ html.scale-xlarge {
 }
 
 body {
-  background-color: #0B0D13;
+  background-color: var(--bg-primary, #0B0D13);
   padding-top: var(--sat);
   padding-right: var(--sar);
   padding-bottom: var(--sab);
@@ -195,6 +195,28 @@ body {
   --accent-secondary: #34D399;
   --badge-bg: rgba(16, 185, 129, 0.15);
   --badge-border: rgba(16, 185, 129, 0.4);
+}
+
+/* 6. Secret Seasonal Theme (Dec 1 – Dec 31 ONLY): Winter Pine & Gold */
+.theme-winter-pine {
+  --bg-primary: #06140F;
+  --bg-secondary: #0B1F17;
+  --bg-card: #10291F;
+  --bg-hover: #173A2C;
+  --border-color: #234D3C;
+  --text-main: #FAF6EC;
+  --text-muted: #ADC7BA;
+  --accent-gold: #F0C973;
+  --accent-secondary: #E2B45A;
+  --badge-bg: rgba(240, 201, 115, 0.14);
+  --badge-border: rgba(240, 201, 115, 0.42);
+  --pleading-paper-bg: #FFFFFF;
+  --pleading-text: #111827;
+}
+
+.theme-winter-pine [data-suechef-bottom-nav="true"] {
+  background-color: rgba(6, 20, 15, 0.96) !important;
+  border-top-color: rgba(240, 201, 115, 0.30) !important;
 }
 
 /* ----------------------------------------------------

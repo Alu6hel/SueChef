@@ -23,10 +23,21 @@ import { syncCaseWithParties, deriveCaseTitle, cleanPartyName } from '../service
 import { getCountryInfo } from '../services/countries';
 import { EnforcementEngine } from '../services/enforcementEngine';
 import { I18nService } from '../services/i18n';
+import { isHolidaySeason } from '../services/holidaySeason';
+
+const ALL_THEMES: ThemeId[] = [
+  'chambers-onyx',
+  'parchment-ink',
+  'legal-slate',
+  'emerald-chancery',
+  'cyber-tribunal',
+  'winter-pine',
+];
 
 interface SueChefContextType {
   theme: ThemeId;
   setTheme: (theme: ThemeId) => void;
+  isHolidayWindow: boolean;
   cornerGeometry: CornerGeometry;
   setCornerGeometry: (geometry: CornerGeometry) => void;
   country: CountryCode;
@@ -96,8 +107,25 @@ interface SueChefContextType {
 const SueChefContext = createContext<SueChefContextType | undefined>(undefined);
 
 export const SueChefProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [isHolidayWindow, setIsHolidayWindow] = useState<boolean>(() => isHolidaySeason());
+
   const [theme, setThemeState] = useState<ThemeId>(() => {
-    return (localStorage.getItem('suechef_theme') as ThemeId) || 'chambers-onyx';
+    const raw = localStorage.getItem('suechef_theme') as ThemeId | null;
+    let initial: ThemeId = (raw && ALL_THEMES.includes(raw)) ? raw : 'chambers-onyx';
+    if (isHolidaySeason()) {
+      const autoKey = `suechef_xmas_auto_${new Date().getFullYear()}`;
+      try {
+        if (!localStorage.getItem(autoKey)) {
+          initial = 'winter-pine';
+          localStorage.setItem(autoKey, '1');
+        }
+      } catch (_) {
+        initial = 'winter-pine';
+      }
+    } else if (initial === 'winter-pine') {
+      initial = 'chambers-onyx';
+    }
+    return initial;
   });
 
   const [cornerGeometry, setCornerGeometryState] = useState<CornerGeometry>(() => {
@@ -213,6 +241,7 @@ export const SueChefProvider: React.FC<{ children: ReactNode }> = ({ children })
       'theme-legal-slate', 
       'theme-emerald-chancery', 
       'theme-cyber-tribunal',
+      'theme-winter-pine',
       'dark',
       'light'
     );
@@ -222,8 +251,26 @@ export const SueChefProvider: React.FC<{ children: ReactNode }> = ({ children })
     } else {
       root.classList.add('dark');
     }
+    const surfaceBg = theme === 'winter-pine' ? '#06140F' : theme === 'parchment-ink' ? '#F8F5EE' : '#0B0D13';
+    root.style.backgroundColor = surfaceBg;
+    if (document.body) document.body.style.backgroundColor = surfaceBg;
     localStorage.setItem('suechef_theme', theme);
   }, [theme]);
+
+  // Listen for runtime holiday window overrides (verification & midnight rollover)
+  useEffect(() => {
+    const handleHolidayChange = () => {
+      const active = isHolidaySeason();
+      setIsHolidayWindow(active);
+      if (active) {
+        setThemeState('winter-pine');
+      } else {
+        setThemeState(prev => (prev === 'winter-pine' ? 'chambers-onyx' : prev));
+      }
+    };
+    window.addEventListener('suechef:holiday-change', handleHolidayChange);
+    return () => window.removeEventListener('suechef:holiday-change', handleHolidayChange);
+  }, []);
 
   // Apply corner geometry class
   useEffect(() => {
@@ -262,7 +309,8 @@ export const SueChefProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   const setTheme = (newTheme: ThemeId) => {
     sound.playClick();
-    setThemeState(newTheme);
+    const safeTheme: ThemeId = (newTheme === 'winter-pine' && !isHolidaySeason()) ? 'chambers-onyx' : newTheme;
+    setThemeState(safeTheme);
   };
 
   const setCornerGeometry = (newGeom: CornerGeometry) => {
@@ -583,6 +631,7 @@ export const SueChefProvider: React.FC<{ children: ReactNode }> = ({ children })
       value={{
         theme,
         setTheme,
+        isHolidayWindow,
         cornerGeometry,
         setCornerGeometry,
         country,

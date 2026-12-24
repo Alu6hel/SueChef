@@ -145,8 +145,13 @@ export const ChambersScalesAnimation: React.FC = () => {
       time += 0.025;
 
       // Draw subtle atmospheric background glow
+      const isWinter = theme === 'winter-pine';
       const radial = ctx.createRadialGradient(width / 2, height / 2, 10, width / 2, height / 2, width * 0.6);
-      if (theme === 'cyber-tribunal') {
+      if (isWinter) {
+        radial.addColorStop(0, 'rgba(52, 211, 153, 0.11)');
+        radial.addColorStop(0.55, 'rgba(240, 201, 115, 0.06)');
+        radial.addColorStop(1, 'rgba(6, 20, 15, 0)');
+      } else if (theme === 'cyber-tribunal') {
         radial.addColorStop(0, 'rgba(16, 185, 129, 0.08)');
         radial.addColorStop(1, 'rgba(0, 0, 0, 0)');
       } else {
@@ -156,21 +161,32 @@ export const ChambersScalesAnimation: React.FC = () => {
       ctx.fillStyle = radial;
       ctx.fillRect(0, 0, width, height);
 
-      // Floating Stardust Particles
-      dustParticles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
+      // Floating Stardust / Gentle Winter Snow Particles
+      dustParticles.forEach((p, idx) => {
+        if (isWinter) {
+          p.x += p.vx + Math.sin(time * 0.9 + idx) * 0.25;
+          p.y += Math.max(0.25, Math.abs(p.vy) * 1.45);
+          if (p.y > height) { p.y = 0; p.x = Math.random() * width; }
+        } else {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < 0) { p.y = height; p.x = Math.random() * width; }
+        }
         if (p.x < 0) p.x = width;
         if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
 
         const pulse = (Math.sin(time * 2 + p.x) + 1) / 2;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = theme === 'cyber-tribunal'
-          ? `rgba(52, 211, 153, ${p.alpha * pulse})`
-          : `rgba(245, 208, 107, ${p.alpha * pulse})`;
+        ctx.arc(p.x, p.y, isWinter ? p.size * 1.1 : p.size, 0, Math.PI * 2);
+        if (isWinter) {
+          ctx.fillStyle = idx % 3 === 0
+            ? `rgba(240, 201, 115, ${Math.min(0.85, p.alpha * pulse + 0.18)})`
+            : `rgba(248, 250, 252, ${Math.min(0.82, p.alpha * pulse + 0.15)})`;
+        } else {
+          ctx.fillStyle = theme === 'cyber-tribunal'
+            ? `rgba(52, 211, 153, ${p.alpha * pulse})`
+            : `rgba(245, 208, 107, ${p.alpha * pulse})`;
+        }
         ctx.fill();
       });
 
@@ -190,10 +206,10 @@ export const ChambersScalesAnimation: React.FC = () => {
       const beamLength = Math.min(240, Math.max(160, width * 0.68));
 
       const isCyber = theme === 'cyber-tribunal';
-      const brassDark = isCyber ? '#065F46' : '#854D0E';
-      const brassMid = isCyber ? '#059669' : '#B45309';
-      const brassGold = isCyber ? '#10B981' : '#D4AF37';
-      const brassBright = isCyber ? '#34D399' : '#FDE047';
+      const brassDark = isWinter ? '#8A6414' : isCyber ? '#065F46' : '#854D0E';
+      const brassMid = isWinter ? '#C59B27' : isCyber ? '#059669' : '#B45309';
+      const brassGold = isWinter ? '#F0C973' : isCyber ? '#10B981' : '#D4AF37';
+      const brassBright = isWinter ? '#FFFDF5' : isCyber ? '#34D399' : '#FDE047';
 
       ctx.save();
       ctx.translate(cx, cy);

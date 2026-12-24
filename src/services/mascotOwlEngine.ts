@@ -19,6 +19,7 @@
 
 import { MascotMode, MascotRoamArea, ThemeId, WorkstationId } from '../types';
 import { sound } from './soundEngine';
+import { isHolidaySeason } from './holidaySeason';
 
 export interface OwlContextSnapshot {
   theme: ThemeId;
@@ -111,6 +112,7 @@ interface OwlPalette {
   bubbleBg: string;
   bubbleBorder: string;
   bubbleText: string;
+  isWinterTheme?: boolean;
 }
 
 const CANVAS_SIZE = 112;
@@ -175,13 +177,43 @@ function getNextEdgeForCorner(edge: RimEdge, dir: number): RimEdge {
   return 'bottom';
 }
 
-function isHolidaySeason(): boolean {
-  const now = new Date();
-  return now.getMonth() === 11 && now.getDate() >= 1 && now.getDate() <= 31;
-}
-
 function getPalette(theme: ThemeId): OwlPalette {
   switch (theme) {
+    case 'winter-pine':
+      return {
+        featherDark: '#122926',
+        featherMid: '#1F443E',
+        featherLight: '#3C6E64',
+        featherTip: '#F0C973',
+        discFill: '#537E75',
+        discInner: '#78A69B',
+        coatDark: '#0D211A',
+        coatMid: '#16362B',
+        coatLight: '#214E3E',
+        coatSeam: '#071410',
+        goldDark: '#8A6414',
+        goldMain: '#F0C973',
+        goldBright: '#FFF3C4',
+        toqueTop: '#FFFFFF',
+        toqueMid: '#F1F5F3',
+        toqueShade: '#C8D4CE',
+        toqueStroke: '#96A8A0',
+        eyeIrisOuter: '#B45309',
+        eyeIrisInner: '#FBBF24',
+        eyePupil: '#06140F',
+        beakTop: '#F0C973',
+        beakBottom: '#9A6E14',
+        talonLight: '#E5B63C',
+        talonDark: '#8A6414',
+        checkColor: '#34D399',
+        sparkleA: '#FFF3C4',
+        sparkleB: '#F0C973',
+        shadowColor: 'rgba(2, 14, 10, 0.52)',
+        bubbleBg: 'rgba(10, 28, 21, 0.96)',
+        bubbleBorder: '#F0C973',
+        bubbleText: '#FAF6EC',
+        isWinterTheme: true,
+      };
     case 'parchment-ink':
       return {
         featherDark: '#162947',
@@ -858,8 +890,30 @@ function drawChefToque(
   // Iconic gold Scales of Justice emblem centered on band
   drawTinyScales(ctx, 0, 0.7, 0.92, p);
 
-  // Subtle festive holly accent Dec 1–31
+  // Subtle festive holly accent Dec 1–31 (+ crimson Santa ribbon & snow pom-pom in Winter Pine & Gold!)
   if (isHolidaySeason()) {
+    if (p.isWinterTheme) {
+      ctx.save();
+      ctx.fillStyle = '#B91C1C';
+      ctx.strokeStyle = '#7F1D1D';
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(-11.5, -18.2);
+      ctx.quadraticCurveTo(4.0, -29.0, 17.8, -16.8);
+      ctx.quadraticCurveTo(9.2, -16.2, 6.2, -14.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      ctx.arc(18.4, -16.0, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
     drawHolidayHolly(ctx, 10.2, -3.5, 0.85);
   }
 

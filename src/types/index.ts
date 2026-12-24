@@ -3,7 +3,8 @@ export type ThemeId =
   | 'parchment-ink' 
   | 'legal-slate' 
   | 'emerald-chancery' 
-  | 'cyber-tribunal';
+  | 'cyber-tribunal'
+  | 'winter-pine';
 
 export type CornerGeometry = 'sharp' | 'chamfer' | 'smooth';
 
